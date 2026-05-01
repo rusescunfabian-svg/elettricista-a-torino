@@ -1,0 +1,14 @@
+{
+  "name": "elettricista-a-torino",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Sito elettricista pronto intervento Torino — elettricista-a-torino.com",
+  "scripts": {
+    "build": "npm run build:css",
+    "build:css": "tailwindcss -i ./src/input.css -o ./dist/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./dist/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
