@@ -28,19 +28,78 @@
     .elite-breathe,
     .animate-pulse-cta,
     .animate-ping,
-    .animate-lux-glow {
+    .animate-lux-glow,
+    .animate-marquee,
+    .animate-marquee-reverse,
+    .animate-grid-drift,
+    .animate-spin-slow,
+    .animate-pulse {
       animation: none !important;
+    }
+
+    .atlas-spotlight::before {
+      opacity: 0 !important;
     }
   }
 
   ::selection {
-    @apply bg-elite-gold/30 text-white;
+    @apply bg-volt-cyan/35 text-volt-void;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /** Atlas Voltaic — grain + cursor glow + outline titoli */
+  .atlas-grain::after {
+    content: '';
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    opacity: 0.055;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .atlas-spotlight::before {
+    content: '';
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      520px circle at var(--atlas-x, 50%) var(--atlas-y, 40%),
+      rgba(0, 255, 200, 0.09),
+      rgba(255, 45, 139, 0.04) 35%,
+      transparent 55%
+    );
+  }
+
+  .atlas-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(244, 244, 252, 0.92);
+    text-shadow: 0 0 42px rgba(0, 255, 200, 0.12);
+  }
+
+  @media (min-width: 640px) {
+    .atlas-outline {
+      -webkit-text-stroke-width: 2px;
+    }
+  }
+
+  .atlas-grid-live {
+    background-color: #06060a;
+    background-image:
+      linear-gradient(rgba(0, 255, 200, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 200, 0.045) 1px, transparent 1px),
+      linear-gradient(rgba(255, 45, 139, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 45, 139, 0.03) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
   }
 
   /** Full-viewport cinematic backdrop */
